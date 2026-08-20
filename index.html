@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Gaming Profile</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial,sans-serif;
+}
+
+body{
+    min-height:100vh;
+    background:
+        radial-gradient(circle at top,#253b75 0%,transparent 40%),
+        linear-gradient(135deg,#050816,#0c1024);
+    color:white;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    overflow:hidden;
+}
+
+.container{
+    width:92%;
+    max-width:430px;
+}
+
+/* KEY SCREEN */
+
+#login{
+    text-align:center;
+    background:rgba(15,22,48,.85);
+    border:1px solid rgba(100,140,255,.3);
+    box-shadow:0 0 40px rgba(55,100,255,.25);
+    border-radius:25px;
+    padding:35px 25px;
+    backdrop-filter:blur(15px);
+}
+
+.logo{
+    font-size:35px;
+    font-weight:900;
+    letter-spacing:3px;
+    background:linear-gradient(90deg,#66a6ff,#c56bff);
+    -webkit-background-clip:text;
+    color:transparent;
+}
+
+.subtitle{
+    color:#8994b8;
+    margin:10px 0 25px;
+}
+
+.key-hint{
+    padding:12px;
+    border-radius:12px;
+    background:#111a38;
+    color:#78a5ff;
+    margin-bottom:15px;
+    font-weight:bold;
+}
+
+input{
+    width:100%;
+    padding:15px;
+    border-radius:13px;
+    border:1px solid #293662;
+    background:#090e21;
+    color:white;
+    outline:none;
+    text-align:center;
+    font-size:16px;
+    margin-bottom:12px;
+}
+
+button{
+    border:none;
+    cursor:pointer;
+}
+
+.login-btn{
+    width:100%;
+    padding:15px;
+    border-radius:13px;
+    background:linear-gradient(90deg,#477cff,#8d4cff);
+    color:white;
+    font-size:16px;
+    font-weight:bold;
+    box-shadow:0 8px 25px rgba(80,100,255,.3);
+}
+
+#error{
+    color:#ff647c;
+    margin-top:12px;
+    display:none;
+}
+
+/* MAIN */
+
+#main{
+    display:none;
+}
+
+.panel{
+    background:rgba(13,19,43,.88);
+    border:1px solid rgba(100,130,220,.25);
+    border-radius:25px;
+    padding:25px;
+    box-shadow:0 0 45px rgba(50,80,200,.2);
+    backdrop-filter:blur(15px);
+}
+
+.profile{
+    text-align:center;
+    margin-bottom:25px;
+}
+
+.avatar{
+    width:80px;
+    height:80px;
+    border-radius:50%;
+    margin:auto;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-size:30px;
+    font-weight:bold;
+    background:linear-gradient(135deg,#477cff,#a34cff);
+    box-shadow:0 0 30px rgba(100,100,255,.4);
+}
+
+.profile h2{
+    margin-top:12px;
+}
+
+.status{
+    color:#6effa4;
+    font-size:13px;
+    margin-top:5px;
+}
+
+.section-title{
+    color:#8492bd;
+    font-size:12px;
+    text-transform:uppercase;
+    letter-spacing:2px;
+    margin:20px 0 10px;
+}
+
+.option{
+    width:100%;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:17px;
+    margin:10px 0;
+    border-radius:16px;
+    background:#111936;
+    border:1px solid #202c52;
+    transition:.2s;
+}
+
+.option:hover{
+    border-color:#567eff;
+    transform:translateY(-2px);
+}
+
+.option-info{
+    text-align:left;
+}
+
+.option-title{
+    font-weight:bold;
+}
+
+.option-desc{
+    color:#69779f;
+    font-size:12px;
+    margin-top:4px;
+}
+
+/* SWITCH */
+
+.switch{
+    width:52px;
+    height:28px;
+    border-radius:30px;
+    background:#293352;
+    padding:3px;
+    transition:.25s;
+}
+
+.switch span{
+    display:block;
+    width:22px;
+    height:22px;
+    border-radius:50%;
+    background:#9aa5c5;
+    transition:.25s;
+}
+
+.option.active .switch{
+    background:#4d7cff;
+    box-shadow:0 0 15px rgba(77,124,255,.5);
+}
+
+.option.active .switch span{
+    transform:translateX(24px);
+    background:white;
+}
+
+.footer{
+    text-align:center;
+    color:#596586;
+    font-size:11px;
+    margin-top:20px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- LOGIN -->
+    <div id="login">
+
+        <div class="logo">AIM PROFILE</div>
+
+        <div class="subtitle">
+            Gaming Profile Panel
+        </div>
+
+        <div class="key-hint">
+            🔑 KEY TRUY CẬP: 2000
+        </div>
+
+        <input
+            id="keyInput"
+            type="password"
+            placeholder="Nhập key 2000"
+        >
+
+        <button class="login-btn" onclick="login()">
+            VÀO WEB
+        </button>
+
+        <div id="error">
+            Key không chính xác!
+        </div>
+
+    </div>
+
+
+    <!-- MAIN -->
+    <div id="main">
+
+        <div class="panel">
+
+            <div class="profile">
+
+                <div class="avatar">
+                    AP
+                </div>
+
+                <h2>AIM PROFILE</h2>
+
+                <div class="status">
+                    ● ONLINE
+                </div>
+
+            </div>
+
+
+            <div class="section-title">
+                Gaming Settings
+            </div>
+
+
+            <div class="option" onclick="toggle(this)">
+
+                <div class="option-info">
+                    <div class="option-title">
+                        Aim Body
+                    </div>
+
+                    <div class="option-desc">
+                        Demo UI — không tác động game
+                    </div>
+                </div>
+
+                <div class="switch">
+                    <span></span>
+                </div>
+
+            </div>
+
+
+            <div class="option" onclick="toggle(this)">
+
+                <div class="option-info">
+                    <div class="option-title">
+                        Aim Lock
+                    </div>
+
+                    <div class="option-desc">
+                        Demo UI — không tự động ngắm
+                    </div>
+                </div>
+
+                <div class="switch">
+                    <span></span>
+                </div>
+
+            </div>
+
+
+            <div class="option" onclick="toggle(this)">
+
+                <div class="option-info">
+                    <div class="option-title">
+                        Nhẹ Tâm
+                    </div>
+
+                    <div class="option-desc">
+                        Chế độ giao diện mô phỏng
+                    </div>
+                </div>
+
+                <div class="switch">
+                    <span></span>
+                </div>
+
+            </div>
+
+
+            <div class="option" onclick="toggle(this)">
+
+                <div class="option-info">
+                    <div class="option-title">
+                        Smooth Mode
+                    </div>
+
+                    <div class="option-desc">
+                        Chỉ thay đổi trạng thái UI
+                    </div>
+                </div>
+
+                <div class="switch">
+                    <span></span>
+                </div>
+
+            </div>
+
+
+            <div class="footer">
+                AIM PROFILE • DEMO VERSION
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<script>
+
+function login(){
+
+    const key =
+        document.getElementById("keyInput").value;
+
+    if(key === "2000"){
+
+        document.getElementById("login").style.display="none";
+
+        document.getElementById("main").style.display="block";
+
+    }else{
+
+        document.getElementById("error").style.display="block";
+
+    }
+}
+
+
+function toggle(element){
+
+    element.classList.toggle("active");
+
+}
+
+
+/* Enter để đăng nhập */
+
+document
+.getElementById("keyInput")
+.addEventListener("keydown",function(e){
+
+    if(e.key === "Enter"){
+        login();
+    }
+
+});
+
+</script>
+
+</body>
+  </html>
